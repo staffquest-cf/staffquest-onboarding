@@ -84,13 +84,13 @@ const QUESTIONS = [
   { id:"pilot", section:"Sezione D — Validazione", text:"Ti farebbe piacere provarlo gratis per 60 giorni con il tuo staff, in cambio di qualche feedback settimanale?", type:"choice", choices:["Sì, ci sto!","Devo pensarci","No, per ora no"] },
   { id:"referral_yesno", section:"Sezione D — Validazione", text:"Ultima domanda, promesso! 😊\n\nConosci altri titolari o colleghi del settore che potrebbero essere interessati a uno strumento come questo?", type:"choice", choices:["Sì, conosco qualcuno","No, non mi viene in mente nessuno"] }
 ];
- 
+
 const REFERRAL_QUESTIONS = [
   { id:"referral_nome", text:"Come si chiama?", placeholder:"Es: Marco Rossi..." },
   { id:"referral_azienda", text:"Che locale ha?", placeholder:"Es: Pizzeria Napoli, Milano..." },
   { id:"referral_telefono", text:"Hai il suo numero di telefono?", placeholder:"Es: +39 333 1234567..." }
 ];
- 
+
 const LABELS = {
   nome_locale:"Nome e tipo locale", n_camerieri:"Camerieri in organico", formazione_attuale:"Formazione attuale",
   procedure_scritte:"Procedure scritte", apertura:"Procedura apertura", servizio_reclami:"Servizio e reclami",
@@ -99,13 +99,13 @@ const LABELS = {
   prezzo:"Prezzo percepito", pilot:"Disponibile al pilot", referral_yesno:"Conosce qualcuno",
   referral_nome:"Referral — Nome", referral_azienda:"Referral — Locale", referral_telefono:"Referral — Telefono"
 };
- 
+
 const state = { step:0, answers:{}, lastSection:"", referralStep:0, inReferral:false };
 const chatEl = document.getElementById("chat");
 const inputEl = document.getElementById("input-area");
- 
+
 function scrollDown() { setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior:"smooth" }), 80); }
- 
+
 function updateProgress() {
   const pct = Math.min(100, Math.round((state.step / QUESTIONS.length) * 100));
   document.getElementById("prog").style.width = pct + "%";
@@ -117,34 +117,34 @@ function updateProgress() {
     document.getElementById("prog-label").textContent = "Completato!";
   }
 }
- 
+
 function addBotMsg(text) {
   const div = document.createElement("div");
   div.className = "msg bot";
   div.innerHTML = '<div class="avatar av-bot">SQ</div><div class="bubble">' + text.replace(/</g,"&lt;") + '</div>';
   chatEl.appendChild(div); scrollDown();
 }
- 
+
 function addUserMsg(text) {
   const div = document.createElement("div");
   div.className = "msg user";
   div.innerHTML = '<div class="avatar av-user">Tu</div><div class="bubble">' + text.replace(/</g,"&lt;") + '</div>';
   chatEl.appendChild(div); scrollDown();
 }
- 
+
 function addTyping() {
   const div = document.createElement("div");
   div.className = "msg bot"; div.id = "typing-indicator";
   div.innerHTML = '<div class="avatar av-bot">SQ</div><div class="typing-bubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
   chatEl.appendChild(div); scrollDown();
 }
- 
+
 function removeTyping() { const t = document.getElementById("typing-indicator"); if (t) t.remove(); }
- 
+
 function addSectionTag(text) {
   const div = document.createElement("div"); div.className = "section-tag"; div.textContent = text; chatEl.appendChild(div);
 }
- 
+
 function renderTextInput(placeholder, onSubmit) {
   inputEl.innerHTML = "";
   const row = document.createElement("div"); row.className = "input-row";
@@ -156,7 +156,7 @@ function renderTextInput(placeholder, onSubmit) {
   row.appendChild(inp); row.appendChild(btn); inputEl.appendChild(row);
   setTimeout(() => inp.focus(), 150);
 }
- 
+
 function renderChoices(choices, onSelect) {
   inputEl.innerHTML = "";
   const wrap = document.createElement("div"); wrap.className = "choices";
@@ -166,12 +166,12 @@ function renderChoices(choices, onSelect) {
   });
   inputEl.appendChild(wrap);
 }
- 
+
 function renderInput(q) {
   if (q.type === "text") renderTextInput(q.placeholder, handleAnswer);
   else if (q.type === "choice") renderChoices(q.choices, handleAnswer);
 }
- 
+
 function handleAnswer(val) {
   const q = QUESTIONS[state.step];
   state.answers[q.id] = val;
@@ -179,7 +179,7 @@ function handleAnswer(val) {
   inputEl.innerHTML = "";
   state.step++;
   updateProgress();
- 
+
   if (state.step < QUESTIONS.length) {
     addTyping();
     setTimeout(() => {
@@ -198,13 +198,13 @@ function handleAnswer(val) {
     }, 800);
   }
 }
- 
+
 function startReferralFlow() {
   state.inReferral = true; state.referralStep = 0;
   addBotMsg("Ottimo! Mi dai qualche dettaglio su di lui/lei così possiamo contattarlo?");
   setTimeout(() => askReferralQuestion(), 600);
 }
- 
+
 function askReferralQuestion() {
   updateProgress();
   const rq = REFERRAL_QUESTIONS[state.referralStep];
@@ -223,7 +223,7 @@ function askReferralQuestion() {
     }
   });
 }
- 
+
 function getTemperatura() {
   const interesse = state.answers.interesse || "";
   const pilot = state.answers.pilot || "";
@@ -231,18 +231,50 @@ function getTemperatura() {
   if (pilot.includes("pensarci") || interesse.includes("Forse")) return "tiepido";
   return "freddo";
 }
- 
+
+function sendToMake(payload) {
+  fetch("https://hook.eu1.make.com/7hcrfk8wcj373vvadfwa7rjc29t2xqxy", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).catch(err => console.log("Webhook error:", err));
+}
+
 function showComplete() {
   addBotMsg("Perfetto, hai finito! 🎉 Grazie mille per il tuo tempo.\n\nTi contatteremo presto per i prossimi passi. A presto!");
- 
+
   const temp = getTemperatura();
+
+  sendToMake({
+    "Nome Locale": state.answers.nome_locale || "",
+    "N. Camerieri": state.answers.n_camerieri || "",
+    "Formazione Attuale": state.answers.formazione_attuale || "",
+    "Procedure Scritte": state.answers.procedure_scritte || "",
+    "Apertura": state.answers.apertura || "",
+    "Servizio e Reclami": state.answers.servizio_reclami || "",
+    "Menu e Allergeni": state.answers.menu_allergeni || "",
+    "Errori Frequenti": state.answers.errori_frequenti || "",
+    "Chiusura": state.answers.chiusura || "",
+    "Difficolta Formazione": state.answers.difficolta || "",
+    "Tempo Perso": state.answers.tempo_perso || "",
+    "Interesse Prodotto": state.answers.interesse || "",
+    "Prezzo Percepito": state.answers.prezzo || "",
+    "Disponibile Pilot": state.answers.pilot || "",
+    "Referral Conosce": state.answers.referral_yesno || "",
+    "Referral Nome": state.answers.referral_nome || "",
+    "Referral Locale": state.answers.referral_azienda || "",
+    "Referral Telefono": state.answers.referral_telefono || "",
+    "Temperatura Lead": temp,
+    "Data Compilazione": new Date().toISOString().split("T")[0]
+  });
+
   const tempLabels = { caldo:"Lead caldo 🔥", tiepido:"Lead tiepido ⚡", freddo:"Lead freddo" };
- 
+
   const card = document.createElement("div");
   card.className = "summary-card";
   card.innerHTML = '<div class="summary-header">Riepilogo — ' + (state.answers.nome_locale || "Ristorante") + '</div><div class="summary-body" id="sum-body"></div>';
   chatEl.appendChild(card);
- 
+
   const body = card.querySelector("#sum-body");
   const keys = ["nome_locale","n_camerieri","formazione_attuale","procedure_scritte","apertura","servizio_reclami","menu_allergeni","errori_frequenti","chiusura","difficolta","tempo_perso","interesse","prezzo","pilot","referral_yesno","referral_nome","referral_azienda","referral_telefono"];
   keys.forEach(k => {
@@ -251,11 +283,11 @@ function showComplete() {
     row.innerHTML = '<span class="summary-key">' + (LABELS[k]||k) + '</span><span class="summary-val">' + state.answers[k] + '</span>';
     body.appendChild(row);
   });
- 
+
   const tempRow = document.createElement("div"); tempRow.className = "summary-row";
   tempRow.innerHTML = '<span class="summary-key">Temperatura lead</span><span class="summary-val"><span class="temp-badge temp-' + temp + '">' + tempLabels[temp] + '</span></span>';
   body.appendChild(tempRow);
- 
+
   const ctaWrap = document.createElement("div"); ctaWrap.className = "cta-section";
   const restartBtn = document.createElement("button"); restartBtn.className = "cta-secondary";
   restartBtn.textContent = "Compila per un altro locale";
@@ -264,20 +296,20 @@ function showComplete() {
   note.textContent = "Grazie! Il team di StaffQuest ti risponderà entro 24 ore.";
   ctaWrap.appendChild(restartBtn); ctaWrap.appendChild(note);
   chatEl.appendChild(ctaWrap);
- 
+
   document.getElementById("prog").style.width = "100%";
   document.getElementById("prog-label").textContent = "Completato!";
   inputEl.innerHTML = "";
   scrollDown();
 }
- 
+
 function init() {
   updateProgress();
   const first = QUESTIONS[0];
   addSectionTag(first.section); state.lastSection = first.section;
   addBotMsg(first.text); renderInput(first);
 }
- 
+
 init();
 </script>
 </body>
