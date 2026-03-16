@@ -68,7 +68,8 @@
 <div class="input-fixed" id="input-area"></div>
 <script>
 const QUESTIONS = [
-  { id:"nome_locale", section:"Sezione A — Info ristorante", text:"Ciao! Sono l'assistente di StaffQuest 👋\n\nTi faccio alcune domande sul tuo locale — ci vogliono circa 15 minuti.\n\nIniziamo! Come si chiama il tuo ristorante e che tipo di locale è?", type:"text", placeholder:"Es: Trattoria da Mario, cucina tradizionale..." },
+  { id:"nome_locale", section:"Sezione A — Info ristorante", text:"Ciao! Sono l'assistente di StaffQuest 👋\n\nTi faccio alcune domande sul tuo locale — ci vogliono circa 15 minuti.\n\nIniziamo! Come si chiama il tuo ristorante?", type:"text", placeholder:"Es: Trattoria da Mario, Da Luca, Pizzeria Centrale..." },
+  { id:"tipo_locale", section:"Sezione A — Info ristorante", text:"Che tipo di locale è?", type:"choice", choices:["Ristorante / Trattoria", "Pizzeria", "Bar / Caffetteria", "Bar Ristorante", "Bistrot / Locale moderno", "Fine dining", "Altro"] },
   { id:"n_camerieri", section:"Sezione A — Info ristorante", text:"Quanti camerieri avete in organico? Quanti sono arrivati negli ultimi 6 mesi?", type:"text", placeholder:"Es: 4 camerieri, 2 nuovi questa stagione..." },
   { id:"formazione_attuale", section:"Sezione A — Info ristorante", text:"Come formate oggi un cameriere nuovo? Quanto tempo ci vuole prima che lavori da solo?", type:"text", placeholder:"Es: affiancamento con un collega per 2 settimane..." },
   { id:"procedure_scritte", section:"Sezione A — Info ristorante", text:"Avete già procedure scritte per i camerieri? Manuali, checklist, documenti?", type:"choice", choices:["Sì, abbiamo tutto scritto","Qualcosa, ma non è completo","No, si tramanda a voce"] },
@@ -92,7 +93,7 @@ const REFERRAL_QUESTIONS = [
 ];
 
 const LABELS = {
-  nome_locale:"Nome e tipo locale", n_camerieri:"Camerieri in organico", formazione_attuale:"Formazione attuale",
+  nome_locale:"Nome locale", tipo_locale:"Tipo di locale", n_camerieri:"Camerieri in organico", formazione_attuale:"Formazione attuale",
   procedure_scritte:"Procedure scritte", apertura:"Procedura apertura", servizio_reclami:"Servizio e reclami",
   menu_allergeni:"Menu e allergeni", errori_frequenti:"Errori frequenti", chiusura:"Procedura chiusura",
   difficolta:"Difficoltà formazione", tempo_perso:"Tempo perso al mese", interesse:"Interesse prodotto",
@@ -247,6 +248,7 @@ function showComplete() {
 
   sendToMake({
     "Nome Locale": state.answers.nome_locale || "",
+    "Tipo Locale": state.answers.tipo_locale || "",
     "N. Camerieri": state.answers.n_camerieri || "",
     "Formazione Attuale": state.answers.formazione_attuale || "",
     "Procedure Scritte": state.answers.procedure_scritte || "",
@@ -276,7 +278,7 @@ function showComplete() {
   chatEl.appendChild(card);
 
   const body = card.querySelector("#sum-body");
-  const keys = ["nome_locale","n_camerieri","formazione_attuale","procedure_scritte","apertura","servizio_reclami","menu_allergeni","errori_frequenti","chiusura","difficolta","tempo_perso","interesse","prezzo","pilot","referral_yesno","referral_nome","referral_azienda","referral_telefono"];
+  const keys = ["nome_locale","tipo_locale","n_camerieri","formazione_attuale","procedure_scritte","apertura","servizio_reclami","menu_allergeni","errori_frequenti","chiusura","difficolta","tempo_perso","interesse","prezzo","pilot","referral_yesno","referral_nome","referral_azienda","referral_telefono"];
   keys.forEach(k => {
     if (!state.answers[k]) return;
     const row = document.createElement("div"); row.className = "summary-row";
