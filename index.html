@@ -6,234 +6,57 @@
 <title>StaffQuest — Onboarding Ristoratore</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: #F5F5F0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 0 80px;
-  }
-
-  .top-bar {
-    width: 100%;
-    background: white;
-    border-bottom: 1px solid #EEEEEE;
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F5F5F0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 0 0 80px; }
+  .top-bar { width: 100%; background: white; border-bottom: 1px solid #EEEEEE; padding: 14px 20px; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 10; }
   .logo { font-size: 15px; font-weight: 700; color: #1C1C2E; letter-spacing: 0.5px; }
   .logo span { color: #FF6B35; }
-
   .progress-wrap { flex: 1; margin: 0 16px; }
   .progress-bar { height: 4px; background: #EEEEEE; border-radius: 99px; }
   .progress-fill { height: 4px; background: #FF6B35; border-radius: 99px; transition: width 0.4s ease; }
   .progress-pct { font-size: 11px; color: #999; margin-top: 4px; }
-
-  .chat-wrap {
-    width: 100%;
-    max-width: 560px;
-    padding: 24px 16px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .section-tag {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    color: #FF6B35;
-    text-transform: uppercase;
-    padding: 0 4px;
-  }
-
+  .chat-wrap { width: 100%; max-width: 560px; padding: 24px 16px 0; display: flex; flex-direction: column; gap: 16px; }
+  .section-tag { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #FF6B35; text-transform: uppercase; padding: 0 4px; }
   .msg { display: flex; gap: 8px; align-items: flex-end; }
   .msg.user { flex-direction: row-reverse; }
-
-  .avatar {
-    width: 32px; height: 32px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; flex-shrink: 0;
-  }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
   .av-bot { background: #FF6B35; color: white; }
   .av-user { background: #1C1C2E; color: white; }
-
-  .bubble {
-    padding: 12px 16px;
-    border-radius: 18px;
-    font-size: 15px;
-    line-height: 1.55;
-    max-width: 400px;
-    white-space: pre-wrap;
-  }
-  .msg.bot .bubble {
-    background: white;
-    border: 1px solid #EEEEEE;
-    border-bottom-left-radius: 4px;
-    color: #1C1C2E;
-  }
-  .msg.user .bubble {
-    background: #FF6B35;
-    color: white;
-    border-bottom-right-radius: 4px;
-  }
-
-  .typing-bubble {
-    background: white;
-    border: 1px solid #EEEEEE;
-    border-bottom-left-radius: 4px;
-    padding: 14px 18px;
-    border-radius: 18px;
-    display: flex;
-    gap: 5px;
-    align-items: center;
-  }
-  .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #CCCCCC;
-    animation: bounce 1.2s infinite;
-  }
+  .bubble { padding: 12px 16px; border-radius: 18px; font-size: 15px; line-height: 1.55; max-width: 400px; white-space: pre-wrap; }
+  .msg.bot .bubble { background: white; border: 1px solid #EEEEEE; border-bottom-left-radius: 4px; color: #1C1C2E; }
+  .msg.user .bubble { background: #FF6B35; color: white; border-bottom-right-radius: 4px; }
+  .typing-bubble { background: white; border: 1px solid #EEEEEE; border-bottom-left-radius: 4px; padding: 14px 18px; border-radius: 18px; display: flex; gap: 5px; align-items: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #CCCCCC; animation: bounce 1.2s infinite; }
   .dot:nth-child(2) { animation-delay: 0.2s; }
   .dot:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes bounce {
-    0%,60%,100% { transform: translateY(0); }
-    30% { transform: translateY(-6px); }
-  }
-
-  .input-fixed {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    background: white;
-    border-top: 1px solid #EEEEEE;
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 10;
-  }
-
+  @keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+  .input-fixed { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #EEEEEE; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; z-index: 10; }
   .input-row { display: flex; gap: 8px; }
-
-  .input-row input {
-    flex: 1;
-    padding: 12px 16px;
-    border: 1.5px solid #EEEEEE;
-    border-radius: 24px;
-    font-size: 15px;
-    color: #1C1C2E;
-    background: #FAFAFA;
-    outline: none;
-    transition: border-color 0.2s;
-  }
+  .input-row input { flex: 1; padding: 12px 16px; border: 1.5px solid #EEEEEE; border-radius: 24px; font-size: 15px; color: #1C1C2E; background: #FAFAFA; outline: none; transition: border-color 0.2s; }
   .input-row input:focus { border-color: #FF6B35; background: white; }
-
-  .send-btn {
-    width: 46px; height: 46px; border-radius: 50%;
-    background: #FF6B35; border: none;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; flex-shrink: 0;
-    transition: opacity 0.2s;
-  }
+  .send-btn { width: 46px; height: 46px; border-radius: 50%; background: #FF6B35; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: opacity 0.2s; }
   .send-btn:hover { opacity: 0.85; }
   .send-btn svg { width: 20px; height: 20px; fill: white; }
-
-  .choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 4px 0;
-  }
-  .choice-btn {
-    padding: 9px 16px;
-    border-radius: 20px;
-    background: white;
-    border: 1.5px solid #DDDDDD;
-    font-size: 14px;
-    cursor: pointer;
-    color: #1C1C2E;
-    transition: all 0.15s;
-  }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+  .choice-btn { padding: 9px 16px; border-radius: 20px; background: white; border: 1.5px solid #DDDDDD; font-size: 14px; cursor: pointer; color: #1C1C2E; transition: all 0.15s; }
   .choice-btn:hover { border-color: #FF6B35; color: #FF6B35; background: #FFF5F0; }
-
-  .summary-card {
-    background: white;
-    border: 1px solid #EEEEEE;
-    border-radius: 16px;
-    overflow: hidden;
-    width: 100%;
-  }
-  .summary-header {
-    background: #FF6B35;
-    padding: 14px 18px;
-    color: white;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-  }
+  .summary-card { background: white; border: 1px solid #EEEEEE; border-radius: 16px; overflow: hidden; width: 100%; }
+  .summary-header { background: #FF6B35; padding: 14px 18px; color: white; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; }
   .summary-body { padding: 4px 0; }
-  .summary-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 10px 18px;
-    border-bottom: 1px solid #F5F5F5;
-    gap: 16px;
-  }
+  .summary-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 18px; border-bottom: 1px solid #F5F5F5; gap: 16px; }
   .summary-row:last-child { border-bottom: none; }
-  .summary-key { font-size: 12px; color: #999; flex-shrink: 0; min-width: 130px; }
+  .summary-key { font-size: 12px; color: #999; flex-shrink: 0; min-width: 140px; }
   .summary-val { font-size: 13px; color: #1C1C2E; text-align: right; font-weight: 500; }
-
-  .cta-section { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 8px; }
-
-  .cta-primary {
-    width: 100%; padding: 14px;
-    background: #FF6B35; color: white;
-    border: none; border-radius: 12px;
-    font-size: 15px; font-weight: 700;
-    cursor: pointer; letter-spacing: 0.3px;
-    transition: opacity 0.2s;
-  }
-  .cta-primary:hover { opacity: 0.9; }
-
-  .cta-secondary {
-    width: 100%; padding: 14px;
-    background: white; color: #1C1C2E;
-    border: 1.5px solid #DDDDDD; border-radius: 12px;
-    font-size: 15px; font-weight: 600;
-    cursor: pointer;
-    transition: border-color 0.2s;
-  }
+  .cta-section { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 8px; padding: 0 16px 16px; }
+  .cta-secondary { width: 100%; padding: 14px; background: white; color: #1C1C2E; border: 1.5px solid #DDDDDD; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color 0.2s; }
   .cta-secondary:hover { border-color: #FF6B35; color: #FF6B35; }
-
-  .done-note {
-    font-size: 12px; color: #AAAAAA;
-    text-align: center; padding: 4px 0;
-  }
-
-  .temp-badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-top: 6px;
-  }
+  .done-note { font-size: 12px; color: #AAAAAA; text-align: center; padding: 4px 0; }
+  .temp-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
   .temp-caldo { background: #FFF0EA; color: #FF6B35; }
   .temp-tiepido { background: #FFF8E1; color: #E65100; }
   .temp-freddo { background: #F0F0F0; color: #888; }
 </style>
 </head>
 <body>
-
 <div class="top-bar">
   <div class="logo"><span>STAFF</span>QUEST</div>
   <div class="progress-wrap">
@@ -241,230 +64,114 @@
     <div class="progress-pct" id="prog-label">Domanda 1 di 15</div>
   </div>
 </div>
-
 <div class="chat-wrap" id="chat"></div>
-
 <div class="input-fixed" id="input-area"></div>
-
 <script>
 const QUESTIONS = [
-  {
-    id: "nome_locale",
-    section: "Sezione A — Info ristorante",
-    text: "Ciao! Sono l'assistente di StaffQuest 👋\n\nTi faccio alcune domande sul tuo locale — ci vogliono circa 15 minuti.\n\nIniziamo! Come si chiama il tuo ristorante e che tipo di locale è?",
-    type: "text",
-    placeholder: "Es: Trattoria da Mario, cucina tradizionale..."
-  },
-  {
-    id: "n_camerieri",
-    section: "Sezione A — Info ristorante",
-    text: "Quanti camerieri avete in organico? Quanti sono arrivati negli ultimi 6 mesi?",
-    type: "text",
-    placeholder: "Es: 4 camerieri, 2 nuovi questa stagione..."
-  },
-  {
-    id: "formazione_attuale",
-    section: "Sezione A — Info ristorante",
-    text: "Come formate oggi un cameriere nuovo? Quanto tempo ci vuole prima che lavori da solo?",
-    type: "text",
-    placeholder: "Es: affiancamento con un collega per 2 settimane..."
-  },
-  {
-    id: "procedure_scritte",
-    section: "Sezione A — Info ristorante",
-    text: "Avete già procedure scritte per i camerieri? Manuali, checklist, documenti?",
-    type: "choice",
-    choices: ["Sì, abbiamo tutto scritto", "Qualcosa, ma non è completo", "No, si tramanda a voce"]
-  },
-  {
-    id: "apertura",
-    section: "Sezione B — Procedure cameriere",
-    text: "Perfetto! Adesso parliamo delle procedure concrete.\n\nDescrivimi cosa deve fare un cameriere appena arriva al locale, prima di aprire al pubblico. Dall'inizio alla fine.",
-    type: "text",
-    placeholder: "Es: timbrare, aprire, allestire sala, accendere macchinari..."
-  },
-  {
-    id: "servizio_reclami",
-    section: "Sezione B — Procedure cameriere",
-    text: "Come deve accogliere un cliente? E se un cliente si lamenta — di un piatto o del servizio — come vuoi che reagisca il tuo cameriere?",
-    type: "text",
-    placeholder: "Es: accogliere entro 2 minuti, in caso di reclamo..."
-  },
-  {
-    id: "menu_allergeni",
-    section: "Sezione B — Procedure cameriere",
-    text: "Quali sono i piatti che tutti i camerieri devono conoscere a memoria? Ci sono allergeni critici o richieste speciali che capitano spesso?",
-    type: "text",
-    placeholder: "Es: piatto della casa, clienti celiaci, vegani..."
-  },
-  {
-    id: "errori_frequenti",
-    section: "Sezione B — Procedure cameriere",
-    text: "Cosa ti fa più arrabbiare quando un cameriere inesperto sbaglia? Cosa non riesce mai a fare bene da solo?",
-    type: "text",
-    placeholder: "Es: porta il piatto sbagliato, non saluta i clienti..."
-  },
-  {
-    id: "chiusura",
-    section: "Sezione B — Procedure cameriere",
-    text: "Come deve comportarsi a fine turno? Cosa deve fare prima di andare via?",
-    type: "text",
-    placeholder: "Es: pulizia, cassa, briefing con il turno successivo..."
-  },
-  {
-    id: "difficolta",
-    section: "Sezione C — Quanto è difficile oggi",
-    text: "Su una scala da 1 a 5, quanto è difficile formare un cameriere nuovo nel tuo locale?",
-    type: "choice",
-    choices: ["1 — Facilissimo", "2 — Abbastanza facile", "3 — Né facile né difficile", "4 — Difficile", "5 — Un vero incubo"]
-  },
-  {
-    id: "tempo_perso",
-    section: "Sezione C — Quanto è difficile oggi",
-    text: "Quanto tempo perdi ogni mese a formare personale nuovo o a correggere errori dello staff?",
-    type: "text",
-    placeholder: "Es: 5 ore a settimana, mezzo giorno ogni nuovo assunto..."
-  },
-  {
-    id: "interesse",
-    section: "Sezione D — Validazione",
-    text: "Grazie, stai dicendo cose preziosissime! 🙏\n\nStaffQuest prende esattamente quello che mi hai descritto e lo trasforma in un gioco sul telefono che il cameriere usa nei suoi primi 30 giorni. Invece di affiancarlo tu per ore, lui impara giocando.\n\nTi sembrerebbe utile per il tuo locale?",
-    type: "choice",
-    choices: ["Sì, risolverebbe un problema reale", "Forse, dipende da come funziona", "Non credo, non fa per noi"]
-  },
-  {
-    id: "prezzo",
-    section: "Sezione D — Validazione",
-    text: "Se fosse disponibile oggi, quanto ti sembrerebbe giusto pagare al mese?",
-    type: "choice",
-    choices: ["€20–30/mese", "€50–80/mese", "€100–150/mese", "Oltre €150/mese"]
-  },
-  {
-    id: "pilot",
-    section: "Sezione D — Validazione",
-    text: "Ti farebbe piacere provarlo gratis per 60 giorni con il tuo staff, in cambio di qualche feedback settimanale?",
-    type: "choice",
-    choices: ["Sì, ci sto!", "Devo pensarci", "No, per ora no"]
-  },
-  {
-    id: "referral",
-    section: "Sezione D — Validazione",
-    text: "Ultima domanda, promesso! 😊\n\nConosci altri titolari o colleghi del settore che potrebbero essere interessati a uno strumento come questo?",
-    type: "text",
-    placeholder: "Es: Mario della pizzeria accanto, mia cugina che ha un bar..."
-  }
+  { id:"nome_locale", section:"Sezione A — Info ristorante", text:"Ciao! Sono l'assistente di StaffQuest 👋\n\nTi faccio alcune domande sul tuo locale — ci vogliono circa 15 minuti.\n\nIniziamo! Come si chiama il tuo ristorante e che tipo di locale è?", type:"text", placeholder:"Es: Trattoria da Mario, cucina tradizionale..." },
+  { id:"n_camerieri", section:"Sezione A — Info ristorante", text:"Quanti camerieri avete in organico? Quanti sono arrivati negli ultimi 6 mesi?", type:"text", placeholder:"Es: 4 camerieri, 2 nuovi questa stagione..." },
+  { id:"formazione_attuale", section:"Sezione A — Info ristorante", text:"Come formate oggi un cameriere nuovo? Quanto tempo ci vuole prima che lavori da solo?", type:"text", placeholder:"Es: affiancamento con un collega per 2 settimane..." },
+  { id:"procedure_scritte", section:"Sezione A — Info ristorante", text:"Avete già procedure scritte per i camerieri? Manuali, checklist, documenti?", type:"choice", choices:["Sì, abbiamo tutto scritto","Qualcosa, ma non è completo","No, si tramanda a voce"] },
+  { id:"apertura", section:"Sezione B — Procedure cameriere", text:"Perfetto! Adesso parliamo delle procedure concrete.\n\nDescrivimi cosa deve fare un cameriere appena arriva al locale, prima di aprire al pubblico. Dall'inizio alla fine.", type:"text", placeholder:"Es: timbrare, aprire, allestire sala, accendere macchinari..." },
+  { id:"servizio_reclami", section:"Sezione B — Procedure cameriere", text:"Come deve accogliere un cliente? E se un cliente si lamenta — di un piatto o del servizio — come vuoi che reagisca il tuo cameriere?", type:"text", placeholder:"Es: accogliere entro 2 minuti, in caso di reclamo..." },
+  { id:"menu_allergeni", section:"Sezione B — Procedure cameriere", text:"Quali sono i piatti che tutti i camerieri devono conoscere a memoria? Ci sono allergeni critici o richieste speciali che capitano spesso?", type:"text", placeholder:"Es: piatto della casa, clienti celiaci, vegani..." },
+  { id:"errori_frequenti", section:"Sezione B — Procedure cameriere", text:"Cosa ti fa più arrabbiare quando un cameriere inesperto sbaglia? Cosa non riesce mai a fare bene da solo?", type:"text", placeholder:"Es: porta il piatto sbagliato, non saluta i clienti..." },
+  { id:"chiusura", section:"Sezione B — Procedure cameriere", text:"Come deve comportarsi a fine turno? Cosa deve fare prima di andare via?", type:"text", placeholder:"Es: pulizia, cassa, briefing con il turno successivo..." },
+  { id:"difficolta", section:"Sezione C — Quanto è difficile oggi", text:"Su una scala da 1 a 5, quanto è difficile formare un cameriere nuovo nel tuo locale?", type:"choice", choices:["1 — Facilissimo","2 — Abbastanza facile","3 — Né facile né difficile","4 — Difficile","5 — Un vero incubo"] },
+  { id:"tempo_perso", section:"Sezione C — Quanto è difficile oggi", text:"Quanto tempo perdi ogni mese a formare personale nuovo o a correggere errori dello staff?", type:"text", placeholder:"Es: 5 ore a settimana, mezzo giorno ogni nuovo assunto..." },
+  { id:"interesse", section:"Sezione D — Validazione", text:"Grazie, stai dicendo cose preziosissime! 🙏\n\nStaffQuest prende esattamente quello che mi hai descritto e lo trasforma in un gioco sul telefono che il cameriere usa nei suoi primi 30 giorni. Invece di affiancarlo tu per ore, lui impara giocando.\n\nTi sembrerebbe utile per il tuo locale?", type:"choice", choices:["Sì, risolverebbe un problema reale","Forse, dipende da come funziona","Non credo, non fa per noi"] },
+  { id:"prezzo", section:"Sezione D — Validazione", text:"Se fosse disponibile oggi, quanto ti sembrerebbe giusto pagare al mese?", type:"choice", choices:["€20–30/mese","€50–80/mese","€100–150/mese","Oltre €150/mese"] },
+  { id:"pilot", section:"Sezione D — Validazione", text:"Ti farebbe piacere provarlo gratis per 60 giorni con il tuo staff, in cambio di qualche feedback settimanale?", type:"choice", choices:["Sì, ci sto!","Devo pensarci","No, per ora no"] },
+  { id:"referral_yesno", section:"Sezione D — Validazione", text:"Ultima domanda, promesso! 😊\n\nConosci altri titolari o colleghi del settore che potrebbero essere interessati a uno strumento come questo?", type:"choice", choices:["Sì, conosco qualcuno","No, non mi viene in mente nessuno"] }
 ];
-
+ 
+const REFERRAL_QUESTIONS = [
+  { id:"referral_nome", text:"Come si chiama?", placeholder:"Es: Marco Rossi..." },
+  { id:"referral_azienda", text:"Che locale ha?", placeholder:"Es: Pizzeria Napoli, Milano..." },
+  { id:"referral_telefono", text:"Hai il suo numero di telefono?", placeholder:"Es: +39 333 1234567..." }
+];
+ 
 const LABELS = {
-  nome_locale: "Nome e tipo locale",
-  n_camerieri: "Camerieri in organico",
-  formazione_attuale: "Formazione attuale",
-  procedure_scritte: "Procedure scritte",
-  apertura: "Procedura apertura",
-  servizio_reclami: "Servizio e reclami",
-  menu_allergeni: "Menu e allergeni",
-  errori_frequenti: "Errori frequenti",
-  chiusura: "Procedura chiusura",
-  difficolta: "Difficoltà formazione",
-  tempo_perso: "Tempo perso al mese",
-  interesse: "Interesse prodotto",
-  prezzo: "Prezzo percepito",
-  pilot: "Disponibile al pilot",
-  referral: "Referral suggeriti"
+  nome_locale:"Nome e tipo locale", n_camerieri:"Camerieri in organico", formazione_attuale:"Formazione attuale",
+  procedure_scritte:"Procedure scritte", apertura:"Procedura apertura", servizio_reclami:"Servizio e reclami",
+  menu_allergeni:"Menu e allergeni", errori_frequenti:"Errori frequenti", chiusura:"Procedura chiusura",
+  difficolta:"Difficoltà formazione", tempo_perso:"Tempo perso al mese", interesse:"Interesse prodotto",
+  prezzo:"Prezzo percepito", pilot:"Disponibile al pilot", referral_yesno:"Conosce qualcuno",
+  referral_nome:"Referral — Nome", referral_azienda:"Referral — Locale", referral_telefono:"Referral — Telefono"
 };
-
-const state = { step: 0, answers: {}, lastSection: "" };
-
+ 
+const state = { step:0, answers:{}, lastSection:"", referralStep:0, inReferral:false };
 const chatEl = document.getElementById("chat");
 const inputEl = document.getElementById("input-area");
-
-function scrollDown() {
-  setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }), 80);
-}
-
+ 
+function scrollDown() { setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior:"smooth" }), 80); }
+ 
 function updateProgress() {
-  const pct = Math.round((state.step / QUESTIONS.length) * 100);
+  const pct = Math.min(100, Math.round((state.step / QUESTIONS.length) * 100));
   document.getElementById("prog").style.width = pct + "%";
   if (state.step < QUESTIONS.length) {
     document.getElementById("prog-label").textContent = "Domanda " + (state.step + 1) + " di " + QUESTIONS.length;
+  } else if (state.inReferral) {
+    document.getElementById("prog-label").textContent = "Referral " + (state.referralStep + 1) + " di " + REFERRAL_QUESTIONS.length;
   } else {
     document.getElementById("prog-label").textContent = "Completato!";
   }
 }
-
+ 
 function addBotMsg(text) {
   const div = document.createElement("div");
   div.className = "msg bot";
   div.innerHTML = '<div class="avatar av-bot">SQ</div><div class="bubble">' + text.replace(/</g,"&lt;") + '</div>';
-  chatEl.appendChild(div);
-  scrollDown();
+  chatEl.appendChild(div); scrollDown();
 }
-
+ 
 function addUserMsg(text) {
   const div = document.createElement("div");
   div.className = "msg user";
   div.innerHTML = '<div class="avatar av-user">Tu</div><div class="bubble">' + text.replace(/</g,"&lt;") + '</div>';
-  chatEl.appendChild(div);
-  scrollDown();
+  chatEl.appendChild(div); scrollDown();
 }
-
+ 
 function addTyping() {
   const div = document.createElement("div");
-  div.className = "msg bot";
-  div.id = "typing-indicator";
+  div.className = "msg bot"; div.id = "typing-indicator";
   div.innerHTML = '<div class="avatar av-bot">SQ</div><div class="typing-bubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
-  chatEl.appendChild(div);
-  scrollDown();
+  chatEl.appendChild(div); scrollDown();
 }
-
-function removeTyping() {
-  const t = document.getElementById("typing-indicator");
-  if (t) t.remove();
-}
-
+ 
+function removeTyping() { const t = document.getElementById("typing-indicator"); if (t) t.remove(); }
+ 
 function addSectionTag(text) {
-  const div = document.createElement("div");
-  div.className = "section-tag";
-  div.textContent = text;
-  chatEl.appendChild(div);
+  const div = document.createElement("div"); div.className = "section-tag"; div.textContent = text; chatEl.appendChild(div);
 }
-
-function renderInput(q) {
+ 
+function renderTextInput(placeholder, onSubmit) {
   inputEl.innerHTML = "";
-  if (q.type === "text") {
-    const row = document.createElement("div");
-    row.className = "input-row";
-    const inp = document.createElement("input");
-    inp.type = "text";
-    inp.placeholder = q.placeholder || "";
-    inp.id = "txt-input";
-    const btn = document.createElement("button");
-    btn.className = "send-btn";
-    btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
-    btn.onclick = () => {
-      const v = inp.value.trim();
-      if (!v) return;
-      handleAnswer(v);
-    };
-    inp.onkeydown = e => { if (e.key === "Enter") btn.click(); };
-    row.appendChild(inp);
-    row.appendChild(btn);
-    inputEl.appendChild(row);
-    setTimeout(() => inp.focus(), 150);
-  } else if (q.type === "choice") {
-    const wrap = document.createElement("div");
-    wrap.className = "choices";
-    q.choices.forEach(c => {
-      const btn = document.createElement("button");
-      btn.className = "choice-btn";
-      btn.textContent = c;
-      btn.onclick = () => handleAnswer(c);
-      wrap.appendChild(btn);
-    });
-    inputEl.appendChild(wrap);
-  }
+  const row = document.createElement("div"); row.className = "input-row";
+  const inp = document.createElement("input"); inp.type = "text"; inp.placeholder = placeholder || ""; inp.id = "txt-input";
+  const btn = document.createElement("button"); btn.className = "send-btn";
+  btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+  btn.onclick = () => { const v = inp.value.trim(); if (!v) return; onSubmit(v); };
+  inp.onkeydown = e => { if (e.key === "Enter") btn.click(); };
+  row.appendChild(inp); row.appendChild(btn); inputEl.appendChild(row);
+  setTimeout(() => inp.focus(), 150);
 }
-
+ 
+function renderChoices(choices, onSelect) {
+  inputEl.innerHTML = "";
+  const wrap = document.createElement("div"); wrap.className = "choices";
+  choices.forEach(c => {
+    const btn = document.createElement("button"); btn.className = "choice-btn"; btn.textContent = c;
+    btn.onclick = () => onSelect(c); wrap.appendChild(btn);
+  });
+  inputEl.appendChild(wrap);
+}
+ 
+function renderInput(q) {
+  if (q.type === "text") renderTextInput(q.placeholder, handleAnswer);
+  else if (q.type === "choice") renderChoices(q.choices, handleAnswer);
+}
+ 
 function handleAnswer(val) {
   const q = QUESTIONS[state.step];
   state.answers[q.id] = val;
@@ -472,16 +179,13 @@ function handleAnswer(val) {
   inputEl.innerHTML = "";
   state.step++;
   updateProgress();
-
+ 
   if (state.step < QUESTIONS.length) {
     addTyping();
     setTimeout(() => {
       removeTyping();
       const next = QUESTIONS[state.step];
-      if (next.section !== state.lastSection) {
-        addSectionTag(next.section);
-        state.lastSection = next.section;
-      }
+      if (next.section !== state.lastSection) { addSectionTag(next.section); state.lastSection = next.section; }
       addBotMsg(next.text);
       renderInput(next);
     }, 800);
@@ -489,116 +193,91 @@ function handleAnswer(val) {
     addTyping();
     setTimeout(() => {
       removeTyping();
-      showComplete();
-    }, 1000);
+      if (val.includes("Sì, conosco")) startReferralFlow();
+      else showComplete();
+    }, 800);
   }
 }
-
+ 
+function startReferralFlow() {
+  state.inReferral = true; state.referralStep = 0;
+  addBotMsg("Ottimo! Mi dai qualche dettaglio su di lui/lei così possiamo contattarlo?");
+  setTimeout(() => askReferralQuestion(), 600);
+}
+ 
+function askReferralQuestion() {
+  updateProgress();
+  const rq = REFERRAL_QUESTIONS[state.referralStep];
+  addBotMsg(rq.text);
+  renderTextInput(rq.placeholder, (val) => {
+    state.answers[rq.id] = val;
+    addUserMsg(val);
+    inputEl.innerHTML = "";
+    state.referralStep++;
+    if (state.referralStep < REFERRAL_QUESTIONS.length) {
+      addTyping();
+      setTimeout(() => { removeTyping(); askReferralQuestion(); }, 700);
+    } else {
+      addTyping();
+      setTimeout(() => { removeTyping(); showComplete(); }, 900);
+    }
+  });
+}
+ 
 function getTemperatura() {
   const interesse = state.answers.interesse || "";
   const pilot = state.answers.pilot || "";
-  const difficolta = state.answers.difficolta || "";
   if (pilot.includes("Sì") && interesse.includes("reale")) return "caldo";
   if (pilot.includes("pensarci") || interesse.includes("Forse")) return "tiepido";
   return "freddo";
 }
-
+ 
 function showComplete() {
-  addBotMsg("Perfetto, hai finito! 🎉 Grazie mille per il tuo tempo.\n\nEcco un riepilogo di quello che hai condiviso con noi:");
-
+  addBotMsg("Perfetto, hai finito! 🎉 Grazie mille per il tuo tempo.\n\nTi contatteremo presto per i prossimi passi. A presto!");
+ 
   const temp = getTemperatura();
-  const tempLabels = { caldo: "Lead caldo 🔥", tiepido: "Lead tiepido", freddo: "Lead freddo" };
-
+  const tempLabels = { caldo:"Lead caldo 🔥", tiepido:"Lead tiepido ⚡", freddo:"Lead freddo" };
+ 
   const card = document.createElement("div");
   card.className = "summary-card";
-  card.innerHTML = '<div class="summary-header">Riepilogo Onboarding — ' + (state.answers.nome_locale || "Ristorante") + '</div><div class="summary-body" id="sum-body"></div>';
+  card.innerHTML = '<div class="summary-header">Riepilogo — ' + (state.answers.nome_locale || "Ristorante") + '</div><div class="summary-body" id="sum-body"></div>';
   chatEl.appendChild(card);
-
+ 
   const body = card.querySelector("#sum-body");
-  Object.entries(state.answers).forEach(([k, v]) => {
-    const row = document.createElement("div");
-    row.className = "summary-row";
-    row.innerHTML = '<span class="summary-key">' + (LABELS[k] || k) + '</span><span class="summary-val">' + v + '</span>';
+  const keys = ["nome_locale","n_camerieri","formazione_attuale","procedure_scritte","apertura","servizio_reclami","menu_allergeni","errori_frequenti","chiusura","difficolta","tempo_perso","interesse","prezzo","pilot","referral_yesno","referral_nome","referral_azienda","referral_telefono"];
+  keys.forEach(k => {
+    if (!state.answers[k]) return;
+    const row = document.createElement("div"); row.className = "summary-row";
+    row.innerHTML = '<span class="summary-key">' + (LABELS[k]||k) + '</span><span class="summary-val">' + state.answers[k] + '</span>';
     body.appendChild(row);
   });
-
-  const tempRow = document.createElement("div");
-  tempRow.className = "summary-row";
+ 
+  const tempRow = document.createElement("div"); tempRow.className = "summary-row";
   tempRow.innerHTML = '<span class="summary-key">Temperatura lead</span><span class="summary-val"><span class="temp-badge temp-' + temp + '">' + tempLabels[temp] + '</span></span>';
   body.appendChild(tempRow);
-
-  const ctaWrap = document.createElement("div");
-  ctaWrap.className = "cta-section";
-  ctaWrap.style.padding = "0 16px 16px";
-
-  const dlBtn = document.createElement("button");
-  dlBtn.className = "cta-primary";
-  dlBtn.textContent = "Scarica dati JSON";
-  dlBtn.onclick = () => {
-    const payload = {
-      meta: {
-        data_compilazione: new Date().toISOString(),
-        versione_form: "1.0",
-        ruolo: "cameriere_luca",
-        temperatura_lead: temp
-      },
-      ristorante: {
-        nome: state.answers.nome_locale,
-        n_camerieri: state.answers.n_camerieri,
-        formazione_attuale: state.answers.formazione_attuale,
-        procedure_scritte: state.answers.procedure_scritte
-      },
-      procedure_grezze: {
-        apertura: state.answers.apertura,
-        servizio_reclami: state.answers.servizio_reclami,
-        menu_allergeni: state.answers.menu_allergeni,
-        errori_frequenti: state.answers.errori_frequenti,
-        chiusura: state.answers.chiusura
-      },
-      validazione: {
-        difficolta_formazione: state.answers.difficolta,
-        tempo_perso: state.answers.tempo_perso,
-        interesse_prodotto: state.answers.interesse,
-        prezzo_percepito: state.answers.prezzo,
-        disponibile_pilot: state.answers.pilot,
-        referral: state.answers.referral
-      }
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "staffquest_" + (state.answers.nome_locale || "ristorante").replace(/\s+/g, "_").toLowerCase() + ".json";
-    a.click();
-  };
-
-  const restartBtn = document.createElement("button");
-  restartBtn.className = "cta-secondary";
-  restartBtn.textContent = "Ricomincia da capo";
+ 
+  const ctaWrap = document.createElement("div"); ctaWrap.className = "cta-section";
+  const restartBtn = document.createElement("button"); restartBtn.className = "cta-secondary";
+  restartBtn.textContent = "Compila per un altro locale";
   restartBtn.onclick = () => location.reload();
-
-  const note = document.createElement("p");
-  note.className = "done-note";
-  note.textContent = "I dati sono strutturati e pronti per l'AI Pipeline di StaffQuest.";
-
-  ctaWrap.appendChild(dlBtn);
-  ctaWrap.appendChild(restartBtn);
-  ctaWrap.appendChild(note);
+  const note = document.createElement("p"); note.className = "done-note";
+  note.textContent = "Grazie! Il team di StaffQuest ti risponderà entro 24 ore.";
+  ctaWrap.appendChild(restartBtn); ctaWrap.appendChild(note);
   chatEl.appendChild(ctaWrap);
-
+ 
+  document.getElementById("prog").style.width = "100%";
+  document.getElementById("prog-label").textContent = "Completato!";
   inputEl.innerHTML = "";
   scrollDown();
 }
-
+ 
 function init() {
   updateProgress();
   const first = QUESTIONS[0];
-  addSectionTag(first.section);
-  state.lastSection = first.section;
-  addBotMsg(first.text);
-  renderInput(first);
+  addSectionTag(first.section); state.lastSection = first.section;
+  addBotMsg(first.text); renderInput(first);
 }
-
+ 
 init();
 </script>
 </body>
